@@ -354,8 +354,13 @@ and one broken mid-loop stopped at an arbitrary point.
 
 ### Result: pending
 
-**Not run yet**: it needs provider API keys and spends money, and it has not been run. The
-command that will produce the table:
+**Not run yet**: it needs provider API keys and spends money, and it has not been run.
+Those credentials will be organized starting January 2027. On 2026-12-28 the command
+below refused to start (`no API key for 'gpt-4o-mini': set OPENAI_API_KEY`) and called
+nothing. The steps that remain after the keys exist are listed in the README, under
+"What is missing to advance".
+
+The command that will produce the table:
 
 ```bash
 uv run --extra eval python -m astromesh_codemode.eval cost --level 2 --models gpt-4o-mini,gpt-4o

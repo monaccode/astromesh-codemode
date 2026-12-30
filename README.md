@@ -14,8 +14,9 @@
 *[Leer en español](https://github.com/monaccode/astromesh-codemode/blob/main/README.es.md)*
 
 > **Status: not on PyPI yet.** 0.1.0 is built and tested, but it will not be published until
-> the level-2 eval (real models) has run and its table is in this README. See
-> [Results](#results).
+> the level-2 eval (real models) has run and its table is in this README. That run is
+> blocked until provider credentials are organized, starting January 2027. See
+> [What is missing to advance](#what-is-missing-to-advance).
 
 Classic tool calling sends every tool schema to the model on every call, and every tool
 result back through the conversation. With a big catalog, or a tool that returns 500 rows,
@@ -236,6 +237,31 @@ uv run --extra eval python -m astromesh_codemode.eval cost --level 2 --models gp
 ```
 
 **0.1.0 will not be published to PyPI until that table is published here.**
+
+### What is missing to advance
+
+Recorded 2026-12-28. Provider credentials will be organized starting January 2027. Until
+that run finishes, Code Mode stays at 0.1.0, unpublished.
+
+What is already done: the library, the eight framework adapters, the MCP proxy, the
+eleven security traps (11/11 with the default limits), and the level-1 cost table
+(`results/2026-11-25-L1.md`). The level-2 runner is in the repo and its tests mock the
+model calls.
+
+What is still missing, in order:
+
+1. Provider API keys. On 2026-12-28 the level-2 command refused to start:
+   `no API key for 'gpt-4o-mini': set OPENAI_API_KEY`. Nothing was called.
+2. Run the level-2 eval with `gpt-4o-mini` and `gpt-4o`, three repeats, all six
+   scenarios. The upper bound is 864 model calls. The command is above.
+3. Publish the table, as it comes out, in `results/<date>-L2.md`, in
+   [`docs/eval.md`](docs/eval.md), and in both READMEs, including the conclusion the
+   numbers support, or that they support none.
+4. Only then publish 0.1.0 to PyPI.
+5. The Astromesh core integration (`type: codemode`) starts after that release. It is
+   not in the core today.
+
+Do not treat the level-1 ratios as a cost claim. Level 1 is a scripted floor.
 
 ## What it is not
 

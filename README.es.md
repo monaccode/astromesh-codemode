@@ -15,7 +15,8 @@
 
 > **Estado: todavía no está en PyPI.** La 0.1.0 está construida y probada, pero no se
 > publica hasta que corra el eval de nivel 2 (modelos reales) y su tabla esté en este
-> README. Ver [Resultados](#resultados).
+> README. Esa corrida queda frenada hasta organizar las credenciales de proveedor, a
+> partir de enero de 2027. Ver [Qué falta para avanzar](#qué-falta-para-avanzar).
 
 El tool calling clásico le manda al modelo el schema de cada tool en cada llamada, y cada
 resultado de vuelta por la conversación. Con un catálogo grande, o una tool que devuelve 500
@@ -243,6 +244,32 @@ uv run --extra eval python -m astromesh_codemode.eval cost --level 2 --models gp
 ```
 
 **La 0.1.0 no se publica en PyPI hasta que esa tabla esté publicada acá.**
+
+### Qué falta para avanzar
+
+Anotado el 2026-12-28. Las credenciales de proveedor se organizan a partir de enero de
+2027. Hasta que esa corrida termine, Code Mode sigue en 0.1.0, sin publicar.
+
+Lo que ya está: la librería, los ocho adapters, el proxy MCP, las once trampas de
+seguridad (11/11 con los límites por defecto) y la tabla de costo del nivel 1
+(`results/2026-11-25-L1.md`). El runner del nivel 2 está en el repo y sus tests mockean
+las llamadas al modelo.
+
+Lo que falta, en orden:
+
+1. Las API keys del proveedor. El 2026-12-28 el comando del nivel 2 se negó a arrancar:
+   `no API key for 'gpt-4o-mini': set OPENAI_API_KEY`. No se llamó a ningún modelo.
+2. Correr el eval de nivel 2 con `gpt-4o-mini` y `gpt-4o`, tres repeticiones, los seis
+   escenarios. El tope es 864 llamadas al modelo. El comando está arriba.
+3. Publicar la tabla, tal como salga, en `results/<fecha>-L2.md`, en
+   [`docs/eval.md`](docs/eval.md) y en los dos README, con la conclusión que sostengan
+   los números, o que no sostienen ninguna.
+4. Recién entonces publicar la 0.1.0 en PyPI.
+5. La integración al core de Astromesh (`type: codemode`) empieza después de ese
+   release. Hoy no está en el core.
+
+No tomar los ratios del nivel 1 como una afirmación de costo. El nivel 1 es un piso
+guionado.
 
 ## Qué no es
 

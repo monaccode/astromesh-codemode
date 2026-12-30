@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+### Changed
+
+- Queda anotado qué falta para avanzar Code Mode: el eval de costo nivel 2 no se corrió
+  el 2026-12-28 porque no había API key de proveedor, y las credenciales se organizan a
+  partir de enero de 2027. Hasta publicar esa tabla, la 0.1.0 no sale a PyPI y el core
+  no suma `type: codemode`.
+
 ### Added
 
 - Scaffold del paquete con `ToolSpec` y `ToolError`.
